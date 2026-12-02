@@ -2,7 +2,7 @@
     "tabWidth": 4,
     "endOfLine": "lf",
 
-    "bracketSameLine": true,
+    "bracketSameLine": false,
     "bracketSpacing": false,
 
     "semi": true,
