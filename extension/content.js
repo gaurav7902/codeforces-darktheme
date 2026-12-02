@@ -1,7 +1,7 @@
 (() => {
-    "use strict";
+    'use strict';
 
-    const STORAGE_KEY_ENABLED = "enabled";
+    const STORAGE_KEY_ENABLED = 'enabled';
     const {getRuntimeURL, storageGet} = window.CFDarkThemeUtils;
 
     let themeEnabled = true;
@@ -11,8 +11,8 @@
     const originalStyleAttributes = new WeakMap();
 
     const colors = {
-        whiteTextColor: "rgb(220, 220, 220)",
-        redColorJustPassesA11Y: "#ff3333",
+        whiteTextColor: 'rgb(220, 220, 220)',
+        redColorJustPassesA11Y: '#ff3333',
     };
 
     const addCleanup = (fn) => cleanupCallbacks.push(fn);
@@ -51,12 +51,12 @@
     };
 
     const loadLocalStyles = () => {
-        const styles = ["darktheme.css", "desert.css", "monokai.css"];
+        const styles = ['darktheme.css', 'desert.css', 'monokai.css'];
         styles.forEach((style) => {
-            injectResource("link", {
-                rel: "stylesheet",
+            injectResource('link', {
+                rel: 'stylesheet',
                 href: getRuntimeURL(style),
-                "data-codeforces-darktheme": "true",
+                'data-codeforces-darktheme': 'true',
             });
         });
     };
@@ -64,20 +64,20 @@
     const overrideStyleAttribute = (elm, prop, value) => {
         try {
             if (!originalStyleAttributes.has(elm)) {
-                originalStyleAttributes.set(elm, elm.getAttribute("style"));
+                originalStyleAttributes.set(elm, elm.getAttribute('style'));
                 addCleanup(() => {
                     try {
                         const originalStyle = originalStyleAttributes.get(elm);
                         if (originalStyle === null) {
-                            elm.removeAttribute("style");
-                        } else if (typeof originalStyle !== "undefined") {
-                            elm.setAttribute("style", originalStyle);
+                            elm.removeAttribute('style');
+                        } else if (typeof originalStyle !== 'undefined') {
+                            elm.setAttribute('style', originalStyle);
                         }
                         originalStyleAttributes.delete(elm);
                     } catch (e) {}
                 });
             }
-            elm.style.setProperty(prop, value, "important");
+            elm.style.setProperty(prop, value, 'important');
         } catch (e) {}
     };
 
@@ -96,7 +96,7 @@
     const setStylePropertyWithCleanup = (elm, prop, value, priority) => {
         const previousValue = elm.style.getPropertyValue(prop);
         const previousPriority = elm.style.getPropertyPriority(prop);
-        elm.style.setProperty(prop, value, priority || "");
+        elm.style.setProperty(prop, value, priority || '');
         addCleanup(() => {
             try {
                 if (previousValue) {
@@ -174,7 +174,7 @@
         const themeTasks = [
             {
                 selector:
-                    "#pageContent div div h3 a, .comment-table.highlight-blue .right .ttypography p, .comment-table.highlight-blue .right .info",
+                    '#pageContent div div h3 a, .comment-table.highlight-blue .right .ttypography p, .comment-table.highlight-blue .right .info',
                 callback: (elm) => {
                     const obs = new MutationObserver((mutationList) => {
                         if (!themeEnabled) {
@@ -183,83 +183,83 @@
                         }
                         for (const mutation of mutationList) {
                             if (
-                                mutation.type === "attributes" &&
-                                mutation.attributeName === "style"
+                                mutation.type === 'attributes' &&
+                                mutation.attributeName === 'style'
                             ) {
                                 if (
-                                    elm.style.getPropertyValue("color") !==
-                                        "white" ||
-                                    elm.style.getPropertyPriority("color") !==
-                                        "important"
+                                    elm.style.getPropertyValue('color') !==
+                                        'white' ||
+                                    elm.style.getPropertyPriority('color') !==
+                                        'important'
                                 ) {
                                     elm.style.setProperty(
-                                        "color",
-                                        "white",
-                                        "important",
+                                        'color',
+                                        'white',
+                                        'important',
                                     );
                                 }
                             }
                         }
                     });
-                    overrideStyleAttribute(elm, "color", "white");
+                    overrideStyleAttribute(elm, 'color', 'white');
                     obs.observe(elm, {
                         attributes: true,
-                        attributeFilter: ["style"],
+                        attributeFilter: ['style'],
                     });
                     addCleanup(() => obs.disconnect());
                 },
             },
             {
-                selector: ".datatable div:nth-child(5)",
-                callback: (elm) => addClassWithCleanup(elm, "dark"),
+                selector: '.datatable div:nth-child(5)',
+                callback: (elm) => addClassWithCleanup(elm, 'dark'),
             },
             {
-                selector: ".unread td",
+                selector: '.unread td',
                 callback: (elm) =>
                     setStylePropertyWithCleanup(
                         elm,
-                        "background-color",
-                        "#13203a",
-                        "important",
+                        'background-color',
+                        '#13203a',
+                        'important',
                     ),
             },
             {
-                selector: "body > h3",
+                selector: 'body > h3',
                 callback: (elm) => {
                     if (
                         elm.innerText &&
                         elm.innerText.startsWith(
-                            "The requested URL was not found on this server.",
+                            'The requested URL was not found on this server.',
                         )
                     ) {
-                        addClassWithCleanup(document.body, "notfoundpage");
+                        addClassWithCleanup(document.body, 'notfoundpage');
                     }
                 },
             },
             {
-                selector: ".second-level-menu-list li.backLava",
+                selector: '.second-level-menu-list li.backLava',
                 callback: (elm) => {
                     try {
                         setStylePropertyWithCleanup(
                             elm,
-                            "background-image",
-                            `url(${getRuntimeURL("imgs/lava-right2.png")})`,
+                            'background-image',
+                            `url(${getRuntimeURL('imgs/lava-right2.png')})`,
                         );
                         if (elm.firstElementChild) {
                             setStylePropertyWithCleanup(
                                 elm.firstElementChild,
-                                "background-image",
-                                `url(${getRuntimeURL("imgs/lava-left2.png")})`,
+                                'background-image',
+                                `url(${getRuntimeURL('imgs/lava-left2.png')})`,
                             );
                         }
                     } catch (e) {}
                 },
             },
             {
-                selector: "#editor",
+                selector: '#editor',
                 callback: (elm) => {
-                    const aceChromeClass = "ace-chrome";
-                    const aceMonokaiClass = "ace-monokai";
+                    const aceChromeClass = 'ace-chrome';
+                    const aceMonokaiClass = 'ace-monokai';
                     const hadChromeClass =
                         elm.classList.contains(aceChromeClass);
                     const hadMonokaiClass =
@@ -279,7 +279,7 @@
                     const observer = new MutationObserver(applyAceTheme);
                     observer.observe(elm, {
                         attributes: true,
-                        attributeFilter: ["class"],
+                        attributeFilter: ['class'],
                     });
                     addCleanup(() => {
                         try {

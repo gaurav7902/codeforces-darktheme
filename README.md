@@ -2,10 +2,6 @@
 
 ![Tile](assets/promo-tile.svg)
 
-## Features
-
-- **Dark theme**: Applies a dark, high-contrast reading and coding experience to Codeforces.
-
 ## Installation
 
 ### Chrome / Edge / Brave / Chromium-based browsers
@@ -28,6 +24,10 @@ Available on Microsoft Edge Add-ons
 
 Click Here 👉
 [![Edge](https://img.shields.io/badge/Edge-Install-0078D7?logo=microsoft-edge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/codeforces-dark-theme/ahjnagbaenbiokkmamnjblanbejepfnh)
+
+## Features
+
+- **Dark theme**: Applies a dark, high-contrast reading and coding experience to Codeforces.
 
 ## Screenshot
 
