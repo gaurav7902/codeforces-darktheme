@@ -7,9 +7,9 @@
     --yellow: #f0bf45;
     --line: rgba(24, 33, 43, 0.18);
     --muted: #596573;
-    --mono: "IBM Plex Mono", monospace;
-    --display: "IBM Plex Sans", sans-serif;
-    --headline: "Barlow Condensed", sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'IBM Plex Sans', sans-serif;
+    --headline: 'Barlow Condensed', sans-serif;
 }
 
 * {
@@ -389,7 +389,7 @@ h2 {
 .toggle-example span::after {
     background: #fff;
     border-radius: 50%;
-    content: "";
+    content: '';
     height: 17px;
     position: absolute;
     right: 3px;

@@ -5,6 +5,9 @@
     "bracketSameLine": false,
     "bracketSpacing": false,
 
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+
     "semi": true,
     "trailingComma": "all",
 
